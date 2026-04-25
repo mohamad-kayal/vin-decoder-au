@@ -1,0 +1,70 @@
+{
+  "name": "@moekayal/vin-decoder-au",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript VIN decoder with first-class Australian-market context (JDM-import detection, AU assembly, RHD inference).",
+  "keywords": [
+    "vin",
+    "vehicle",
+    "automotive",
+    "australia",
+    "jdm",
+    "wmi",
+    "iso-3779",
+    "typescript",
+    "esm"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Mohamad Kayal",
+    "url": "https://moekayal.me"
+  },
+  "homepage": "https://github.com/mohamad-kayal/vin-decoder-au#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohamad-kayal/vin-decoder-au.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mohamad-kayal/vin-decoder-au/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "vin-decode-au": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.9",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
