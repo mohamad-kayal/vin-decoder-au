@@ -1,5 +1,5 @@
 /**
- * @moekayal/vin-decoder-au — public API.
+ * vin-decoder-au — public API.
  *
  * Zero-dependency, ESM-only TypeScript library that parses a Vehicle
  * Identification Number (VIN), validates the ISO 3779 check digit, and

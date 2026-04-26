@@ -1,5 +1,5 @@
 {
-  "name": "@moekayal/vin-decoder-au",
+  "name": "vin-decoder-au",
   "version": "0.1.0",
   "description": "Zero-dependency TypeScript VIN decoder with first-class Australian-market context (JDM-import detection, AU assembly, RHD inference).",
   "keywords": [

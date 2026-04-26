@@ -1,4 +1,4 @@
-# @moekayal/vin-decoder-au
+# vin-decoder-au
 
 > A zero-dependency TypeScript VIN decoder with first-class Australian-market context.
 
@@ -20,20 +20,20 @@ This library doesn't.
 - **Honest model-year handling.** The encoding cycles every 30 years and *cannot* be disambiguated from the VIN alone. We return both candidates and let you narrow with the compliance plate.
 - **Discriminated unions everywhere.** No throws. `{ ok: true, ... } | { ok: false, reason }`.
 - **Zero runtime dependencies.** Works in Node ≥20 and the browser.
-- **CLI included.** `npx @moekayal/vin-decoder-au` — works as a one-shot tool.
+- **CLI included.** `npx vin-decoder-au` — works as a one-shot tool.
 
 **Stack:** TypeScript 5.7, ESM-only, vitest, tsup. No magic.
 
 ## Install
 
 ```bash
-npm install @moekayal/vin-decoder-au
+npm install vin-decoder-au
 ```
 
 ## Usage
 
 ```ts
-import { decodeVin } from '@moekayal/vin-decoder-au';
+import { decodeVin } from 'vin-decoder-au';
 
 const result = decodeVin('JTDBR32E830012345');
 
@@ -53,7 +53,7 @@ result.au.isLikelyRhdMarket; // true
 ### Other entry points
 
 ```ts
-import { validateVin, getWmi, computeCheckDigit, modelYearCandidates } from '@moekayal/vin-decoder-au';
+import { validateVin, getWmi, computeCheckDigit, modelYearCandidates } from 'vin-decoder-au';
 
 validateVin('1HGBH41JXMN109186');  // { ok: true }
 validateVin('1HGBH41JXMN10918!');  // { ok: false, reason: 'INVALID_CHARACTERS', message: ... }
@@ -66,18 +66,18 @@ modelYearCandidates('M');          // [1991, 2021]
 ### CLI
 
 ```bash
-npx @moekayal/vin-decoder-au JTDBR32E830012345
+npx vin-decoder-au JTDBR32E830012345
 
 # Or JSON for piping
-npx @moekayal/vin-decoder-au --json 1HGBH41JXMN109186 | jq
+npx vin-decoder-au --json 1HGBH41JXMN109186 | jq
 
 # Or stdin
-echo JTDBR32E830012345 | npx @moekayal/vin-decoder-au
+echo JTDBR32E830012345 | npx vin-decoder-au
 ```
 
 ## How it differs
 
-| | `vin-decoder` | `vin-validator` | **`@moekayal/vin-decoder-au`** |
+| | `vin-decoder` | `vin-validator` | **`vin-decoder-au`** |
 |---|---|---|---|
 | TypeScript-first | ❌ | ❌ | ✅ |
 | ESM | ❌ | ❌ | ✅ |
@@ -90,7 +90,7 @@ echo JTDBR32E830012345 | npx @moekayal/vin-decoder-au
 ## What I'd do next
 
 - AU compliance plate parser (build date / GVM / engine number) as a sibling package.
-- Optional NHTSA enrichment add-on (`@moekayal/vin-decoder-au-nhtsa`) for US-market year/model/trim — kept separate so the core library stays offline and dependency-free.
+- Optional NHTSA enrichment add-on (`vin-decoder-au-nhtsa`) for US-market year/model/trim — kept separate so the core library stays offline and dependency-free.
 - More WMIs — the table is curated, not exhaustive. PRs welcome, especially for sub-3-character WMIs used by small-volume manufacturers.
 
 ## A note on accuracy

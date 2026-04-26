@@ -1,5 +1,5 @@
 /**
- * Public types for @moekayal/vin-decoder-au.
+ * Public types for vin-decoder-au.
  *
  * The library never throws on invalid input. Every public function returns a
  * discriminated union — `{ ok: true, ... }` for success or `{ ok: false, reason }`
